@@ -1,5 +1,6 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios';
-import { refreshClient } from './refresh-client';
+import { useAuthStore } from '@/modules/auth/store/auth.store';
+import { refreshAccessToken } from './refresh-client';
 import { ApiError } from './api-error';
 
 export const apiUpTask = axios.create({
@@ -14,22 +15,7 @@ apiUpTask.interceptors.request.use((config) => {
   return config;
 });
 
-// 2. Refresh serializado: una sola petición en vuelo
-let refreshPromise: Promise<string> | null = null;
-
-const refreshAccessToken = () => {
-  refreshPromise ??= refreshClient
-    .post('/auth/refresh')
-    .then(({ data }) => {
-      const token = data.data.accessToken;
-      useAuthStore.getState().setAccessToken(token);
-      return token;
-    })
-    .finally(() => { refreshPromise = null; });
-  return refreshPromise;
-};
-
-// 3. Response: renueva ante 401 y normaliza los errores
+// 2. Response: renueva ante 401 y normaliza los errores
 type RetryConfig = InternalAxiosRequestConfig & { _retry?: boolean };
 const EXCLUDED_AUTH_ROUTES = ['/auth/login', '/auth/refresh'];
 
