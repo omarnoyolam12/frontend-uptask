@@ -1,7 +1,12 @@
 import { createBrowserRouter, Navigate } from 'react-router'
 import { ProtectedRoute } from '@/modules/auth/routes/ProtectedRoute'
 import { GuestRoute } from '@/modules/auth/routes/GuestRoute'
-import { LoginPage, OtherPage, RegisterPage } from '@/modules/auth/pages'
+import {
+    LoginPage,
+    OtherPage,
+    RegisterPage,
+    ConfirmAccountPage,
+} from '@/modules/auth/pages'
 
 export const router = createBrowserRouter([
     {
@@ -19,6 +24,10 @@ export const router = createBrowserRouter([
             {
                 path: 'register',
                 element: <RegisterPage />,
+            },
+            {
+                path: 'confirm-account',
+                element: <ConfirmAccountPage />,
             },
             {
                 path: '*',
