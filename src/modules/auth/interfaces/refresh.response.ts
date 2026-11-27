@@ -1,3 +1,3 @@
 export interface RefreshSession {
-    accessToken: string;
+    accessToken: string
 }

@@ -4,7 +4,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 
 import { router } from './Router'
 import { queryClient } from '../lib/query-client'
-import { Toaster } from "@/components/ui/toast"
+import { Toaster } from '@/components/ui/sonner'
 
 const App = () => {
     return (

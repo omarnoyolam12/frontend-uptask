@@ -1,40 +1,40 @@
-import { create, type StateCreator } from 'zustand';
-import { queryClient } from '@/lib/query-client';
+import { create, type StateCreator } from 'zustand'
+import { queryClient } from '@/lib/query-client'
 
-import type { User } from '@/modules/user/interfaces/user.interface';
-import type { Login } from '../interfaces/login.response';
+import type { User } from '@/modules/user/interfaces/user.interface'
+import type { Login } from '../interfaces/login.response'
 
 export interface AuthState {
-  accessToken: string | null;
-  user: User | null;
+    accessToken: string | null
+    user: User | null
 
-  login: (data: Login) => void;
-  logout: () => void;
-  setUser: (user: User | null) => void;
-  setAccessToken: (accessToken: string | null) => void;
+    login: (data: Login) => void
+    logout: () => void
+    setUser: (user: User | null) => void
+    setAccessToken: (accessToken: string | null) => void
 }
 
 const authStore: StateCreator<AuthState> = (set) => ({
-  accessToken: null,
-  user: null,
+    accessToken: null,
+    user: null,
 
-  login: ({ user, accessToken }) =>
-    set({
-      user,
-      accessToken,
-    }),
+    login: ({ user, accessToken }) =>
+        set({
+            user,
+            accessToken,
+        }),
 
-  logout: () => {
-    set({
-      accessToken: null,
-      user: null,
-    });
-    queryClient.clear();
-  },
+    logout: () => {
+        set({
+            accessToken: null,
+            user: null,
+        })
+        queryClient.clear()
+    },
 
-  setUser: (user) => set({ user }),
+    setUser: (user) => set({ user }),
 
-  setAccessToken: (accessToken) => set({ accessToken }),
-});
+    setAccessToken: (accessToken) => set({ accessToken }),
+})
 
-export const useAuthStore = create<AuthState>()(authStore);
+export const useAuthStore = create<AuthState>()(authStore)

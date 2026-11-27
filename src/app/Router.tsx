@@ -1,7 +1,7 @@
-import { createBrowserRouter, Navigate } from "react-router";
-import { ProtectedRoute } from "@/modules/auth/routes/ProtectedRoute";
-import { GuestRoute } from "@/modules/auth/routes/GuestRoute";
-import { LoginPage, OtherPage, RegisterPage } from "@/modules/auth/pages";
+import { createBrowserRouter, Navigate } from 'react-router'
+import { ProtectedRoute } from '@/modules/auth/routes/ProtectedRoute'
+import { GuestRoute } from '@/modules/auth/routes/GuestRoute'
+import { LoginPage, OtherPage, RegisterPage } from '@/modules/auth/pages'
 
 export const router = createBrowserRouter([
     {
@@ -13,18 +13,18 @@ export const router = createBrowserRouter([
                 element: <Navigate to="/auth/login" replace />,
             },
             {
-                path: "login",
+                path: 'login',
                 element: <LoginPage />,
             },
             {
-                path: "register",
+                path: 'register',
                 element: <RegisterPage />,
             },
             {
-                path: "*",
-                element: <Navigate to="/auth/login" replace />
-            }
-        ]
+                path: '*',
+                element: <Navigate to="/auth/login" replace />,
+            },
+        ],
     },
     {
         element: <ProtectedRoute />,
@@ -35,13 +35,13 @@ export const router = createBrowserRouter([
                 element: <Navigate to="/projects" replace />,
             },
             {
-                path: "projects",
+                path: 'projects',
                 element: <OtherPage />,
             },
-        ]
+        ],
     },
     {
-        path: "*",
+        path: '*',
         element: <Navigate to="/" replace />,
-    }
-]);
+    },
+])

@@ -1,7 +1,3 @@
-
-
 export const OtherPage = () => {
-    return (
-        <div>OtherPage</div>
-    )
+    return <div>OtherPage</div>
 }
