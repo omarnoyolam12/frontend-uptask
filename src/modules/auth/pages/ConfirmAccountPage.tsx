@@ -1,10 +1,13 @@
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { ArrowLeft, MailCheck, ShieldCheck } from 'lucide-react'
 
 import { Card, CardContent } from '@/components/ui/card'
-import { Footer, Logo, OtpForm } from '../components'
+import { Footer, Logo, OtpForm, ResendConfirmationButton } from '../components'
 
 export const ConfirmAccountPage = () => {
+    const location = useLocation()
+    const email = (location.state as { email?: string } | null)?.email
+
     return (
         <main className="flex min-h-screen w-full flex-col items-center justify-center p-4 sm:p-8 dark:bg-background">
             {/* Brand Header */}
@@ -28,11 +31,19 @@ export const ConfirmAccountPage = () => {
                         Confirma tu cuenta
                     </h1>
                     <p className="mb-6 max-w-95 text-sm leading-relaxed text-secondary-foreground/75 dark:text-muted-foreground">
-                        Hemos enviado un código de seguridad de 6 dígitos a{' '}
-                        <span className="font-semibold text-foreground">
-                            camila@uptask.app
-                        </span>
-                        . Ingrésalo a continuación para activar tu cuenta.
+                        {email ? (
+                            <>
+                                Hemos enviado un código de seguridad de 6
+                                dígitos a{' '}
+                                <span className="font-semibold text-foreground">
+                                    {email}
+                                </span>
+                                . Ingrésalo a continuación para activar tu
+                                cuenta.
+                            </>
+                        ) : (
+                            'Ingresa tu correo electrónico y el código de seguridad de 6 dígitos que enviamos para activar tu cuenta.'
+                        )}
                     </p>
 
                     {/* OTP Form */}
@@ -40,15 +51,7 @@ export const ConfirmAccountPage = () => {
 
                     {/* Resend & Back to Login */}
                     <div className="flex w-full flex-col items-center gap-2 pt-1">
-                        <div className="flex items-center gap-1 text-[13px] text-secondary-foreground/75 dark:text-muted-foreground">
-                            <span>¿No recibiste el correo?</span>
-                            <button
-                                type="button"
-                                className="cursor-pointer font-semibold text-primary transition-colors hover:text-primary-container hover:underline focus:outline-none"
-                            >
-                                Reenviar código ahora
-                            </button>
-                        </div>
+                        <ResendConfirmationButton email={email} />
 
                         <div className="my-1 h-0.5 w-12 rounded-full bg-surface-high" />
 

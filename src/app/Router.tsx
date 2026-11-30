@@ -6,6 +6,7 @@ import {
     OtherPage,
     RegisterPage,
     ConfirmAccountPage,
+    SuccessConfirmPage,
 } from '@/modules/auth/pages'
 
 export const router = createBrowserRouter([
@@ -30,6 +31,10 @@ export const router = createBrowserRouter([
                 element: <ConfirmAccountPage />,
             },
             {
+                path: 'success-confirm',
+                element: <SuccessConfirmPage />,
+            },
+            {
                 path: '*',
                 element: <Navigate to="/auth/login" replace />,
             },
@@ -41,10 +46,10 @@ export const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                element: <Navigate to="/projects" replace />,
+                element: <Navigate to="/dashboard" replace />,
             },
             {
-                path: 'projects',
+                path: 'dashboard',
                 element: <OtherPage />,
             },
         ],
