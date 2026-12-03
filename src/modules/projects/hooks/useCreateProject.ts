@@ -13,8 +13,15 @@ export const useCreateProject = () => {
         mutationFn: (formData: CreateProjectFormData) =>
             createProjectAction(formData),
         onSuccess: (response) => {
-            queryClient.invalidateQueries({ queryKey: projectKeys.all })
-            navigate(`/projects/${response.data.id}`)
+            const project = response.data
+
+            queryClient.setQueryData(projectKeys.detail(project.id), project)
+            queryClient.invalidateQueries({
+                queryKey: projectKeys.all,
+                exact: true,
+            })
+
+            navigate(`/projects/${project.id}`)
         },
     })
 }

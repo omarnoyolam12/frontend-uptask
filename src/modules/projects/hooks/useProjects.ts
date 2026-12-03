@@ -5,7 +5,7 @@ import { projectKeys } from '../query-keys/project.keys'
 
 export const useProjects = () => {
     return useQuery({
-        queryKey: [projectKeys.all],
+        queryKey: projectKeys.all,
         queryFn: async () => {
             const { data } = await getProjectsAction()
             return data

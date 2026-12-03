@@ -3,11 +3,13 @@ import { ProtectedRoute } from '@/modules/auth/routes/ProtectedRoute'
 import { GuestRoute } from '@/modules/auth/routes/GuestRoute'
 import {
     LoginPage,
-    OtherPage,
     RegisterPage,
     ConfirmAccountPage,
     SuccessConfirmPage,
 } from '@/modules/auth/pages'
+import { DashboardLayout } from '@/modules/projects/layouts/DashboardLayout'
+import { DashboardPage } from '@/modules/projects/pages/DashboardPage'
+import { ProjectPage } from '@/modules/projects/pages/ProjectPage'
 
 export const router = createBrowserRouter([
     {
@@ -45,12 +47,21 @@ export const router = createBrowserRouter([
         path: '/',
         children: [
             {
-                index: true,
-                element: <Navigate to="/dashboard" replace />,
-            },
-            {
-                path: 'dashboard',
-                element: <OtherPage />,
+                element: <DashboardLayout />,
+                children: [
+                    {
+                        index: true,
+                        element: <Navigate to="/dashboard" replace />,
+                    },
+                    {
+                        path: 'dashboard',
+                        element: <DashboardPage />,
+                    },
+                    {
+                        path: 'projects/:projectId',
+                        element: <ProjectPage />,
+                    },
+                ],
             },
         ],
     },
