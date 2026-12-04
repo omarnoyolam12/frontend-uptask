@@ -3,6 +3,7 @@ export interface Project {
     name: string
     client: string
     description?: string
+    deadline?: Date
     managerId: string
     collaboratorIds: string[]
     createdAt: Date

@@ -2,16 +2,21 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import {
     AlertCircle,
     Building2,
+    Calendar as CalendarIcon,
     Folder,
     FolderPlus,
     Loader2,
     Pencil,
     Plus,
     Save,
+    X,
 } from 'lucide-react'
-import { useForm } from 'react-hook-form'
+import { useMemo, useState } from 'react'
+import { es } from 'react-day-picker/locale'
+import { Controller, useForm } from 'react-hook-form'
 
 import { Button } from '@/components/ui/button'
+import { Calendar } from '@/components/ui/calendar'
 import {
     Dialog,
     DialogContent,
@@ -22,7 +27,13 @@ import {
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from '@/components/ui/popover'
 import { Textarea } from '@/components/ui/textarea'
+import { cn } from '@/lib/utils'
 import { getErrorMessage } from '@/shared/utils/get-error-message'
 
 import { useCreateProject } from '../../hooks/useCreateProject'
@@ -32,6 +43,13 @@ import {
     type CreateProjectFormData,
     CreateProjectSchema,
 } from '../../schemas/create-project.schema'
+import { formatShortDate } from '../../utils/format-short-date'
+
+const parseDeadline = (deadline?: Date | string): Date | undefined => {
+    if (!deadline) return undefined
+    const parsed = new Date(deadline)
+    return Number.isNaN(parsed.getTime()) ? undefined : parsed
+}
 
 interface CreateProjectDialogProps {
     open: boolean
@@ -45,6 +63,7 @@ export const CreateProjectDialog = ({
     project,
 }: CreateProjectDialogProps) => {
     const isEditing = Boolean(project)
+    const [datePickerOpen, setDatePickerOpen] = useState(false)
 
     const {
         mutate: createProject,
@@ -63,18 +82,30 @@ export const CreateProjectDialog = ({
     const isPending = isCreating || isUpdating
     const error = createError ?? updateError
 
+    const formValues = useMemo<CreateProjectFormData>(
+        () => ({
+            name: project?.name ?? '',
+            client: project?.client ?? '',
+            description: project?.description ?? '',
+            deadline: parseDeadline(project?.deadline),
+        }),
+        [
+            project?.name,
+            project?.client,
+            project?.description,
+            project?.deadline,
+        ]
+    )
+
     const {
+        control,
         register,
         handleSubmit,
         reset,
         formState: { errors },
     } = useForm<CreateProjectFormData>({
         resolver: zodResolver(CreateProjectSchema),
-        values: {
-            name: project?.name ?? '',
-            client: project?.client ?? '',
-            description: project?.description ?? '',
-        },
+        values: formValues,
     })
 
     const handleClose = (nextOpen: boolean) => {
@@ -195,6 +226,103 @@ export const CreateProjectDialog = ({
                         {errors.client && (
                             <p className="text-xs font-medium text-destructive">
                                 {errors.client.message}
+                            </p>
+                        )}
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                        <Label
+                            htmlFor="project-deadline"
+                            className="text-[13px] font-semibold text-foreground"
+                        >
+                            Fecha límite{' '}
+                            <span className="text-xs font-normal text-muted-foreground">
+                                (opcional)
+                            </span>
+                        </Label>
+                        <Controller
+                            control={control}
+                            name="deadline"
+                            render={({ field }) => {
+                                const formattedDate = field.value
+                                    ? formatShortDate(field.value, {
+                                          includeYear: true,
+                                      })
+                                    : ''
+
+                                return (
+                                    <div className="flex items-center gap-2">
+                                        <Popover
+                                            open={datePickerOpen}
+                                            onOpenChange={setDatePickerOpen}
+                                        >
+                                            <PopoverTrigger
+                                                render={
+                                                    <Button
+                                                        id="project-deadline"
+                                                        type="button"
+                                                        variant="outline"
+                                                        className={cn(
+                                                            'h-11 w-full justify-start gap-2.5 px-3.5 rounded-xl bg-surface-secondary/70 border-border/80 font-normal hover:bg-surface-secondary focus-visible:bg-card focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/15',
+                                                            !formattedDate &&
+                                                                'text-muted-foreground'
+                                                        )}
+                                                    />
+                                                }
+                                            >
+                                                <CalendarIcon className="size-4.5 text-muted-foreground shrink-0" />
+                                                <span className="truncate">
+                                                    {formattedDate ||
+                                                        'Seleccionar fecha límite'}
+                                                </span>
+                                            </PopoverTrigger>
+                                            <PopoverContent
+                                                className="w-auto p-0 rounded-2xl border-border/80 shadow-popover"
+                                                align="start"
+                                            >
+                                                <Calendar
+                                                    mode="single"
+                                                    locale={es}
+                                                    selected={
+                                                        field.value ?? undefined
+                                                    }
+                                                    onSelect={(date) => {
+                                                        field.onChange(
+                                                            date ??
+                                                                (isEditing
+                                                                    ? null
+                                                                    : undefined)
+                                                        )
+                                                        setDatePickerOpen(false)
+                                                    }}
+                                                />
+                                            </PopoverContent>
+                                        </Popover>
+                                        {field.value && (
+                                            <Button
+                                                type="button"
+                                                variant="outline"
+                                                size="icon"
+                                                aria-label="Limpiar fecha límite"
+                                                onClick={() =>
+                                                    field.onChange(
+                                                        isEditing
+                                                            ? null
+                                                            : undefined
+                                                    )
+                                                }
+                                                className="h-11 w-11 shrink-0 rounded-xl bg-surface-secondary/70 border-border/80 text-muted-foreground hover:text-foreground"
+                                            >
+                                                <X className="size-4" />
+                                            </Button>
+                                        )}
+                                    </div>
+                                )
+                            }}
+                        />
+                        {errors.deadline && (
+                            <p className="text-xs font-medium text-destructive">
+                                {errors.deadline.message}
                             </p>
                         )}
                     </div>

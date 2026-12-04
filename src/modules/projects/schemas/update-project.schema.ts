@@ -13,12 +13,14 @@ export const UpdateProjectSchema = z
             .min(1, 'El cliente no puede estar vacío')
             .optional(),
         description: z.string().trim().optional(),
+        deadline: z.date().nullable().optional(),
     })
     .refine(
         (data) =>
             data.name !== undefined ||
             data.client !== undefined ||
-            data.description !== undefined,
+            data.description !== undefined ||
+            data.deadline !== undefined,
         {
             error: 'Debes proporcionar al menos un campo para actualizar',
         }

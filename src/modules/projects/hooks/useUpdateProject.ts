@@ -21,6 +21,10 @@ export const useUpdateProject = () => {
                 response.data
             )
             queryClient.invalidateQueries({
+                queryKey: projectKeys.detail(projectId),
+                exact: true,
+            })
+            queryClient.invalidateQueries({
                 queryKey: projectKeys.all,
                 exact: true,
             })

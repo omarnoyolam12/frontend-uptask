@@ -21,6 +21,7 @@ import { cn } from '@/lib/utils'
 
 import { useProjectRole } from '../../hooks/useProjectRole'
 import type { Project } from '../../interfaces/project.interface'
+import { formatShortDate } from '../../utils/format-short-date'
 import { CollaboratorAvatarGroup } from './CollaboratorAvatarGroup'
 
 interface ProjectCardProps {
@@ -29,22 +30,13 @@ interface ProjectCardProps {
     onDelete?: (project: Project) => void
 }
 
-function formatShortDate(date: Date | string): string {
-    const parsed = new Date(date)
-    if (Number.isNaN(parsed.getTime())) return ''
-    return new Intl.DateTimeFormat('es-ES', {
-        day: '2-digit',
-        month: 'short',
-    }).format(parsed)
-}
-
 export const ProjectCard = ({
     project,
     onEdit,
     onDelete,
 }: ProjectCardProps) => {
     const { isManager } = useProjectRole(project)
-    const formattedDate = formatShortDate(project.updatedAt)
+    const formattedDate = formatShortDate(project.deadline)
     const collaboratorsCount = project.collaboratorIds.length
 
     return (

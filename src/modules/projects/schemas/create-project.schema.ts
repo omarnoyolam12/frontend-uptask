@@ -10,6 +10,7 @@ export const CreateProjectSchema = z.object({
         .trim()
         .min(1, 'El cliente es requerido'),
     description: z.string().trim().optional(),
+    deadline: z.date().nullable().optional(),
 })
 
 export type CreateProjectFormData = z.infer<typeof CreateProjectSchema>

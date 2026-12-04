@@ -1,4 +1,4 @@
-import { Building2, Pencil, Trash2, Users } from 'lucide-react'
+import { Building2, CalendarCheck, Pencil, Trash2, Users } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { Badge } from '@/components/ui/badge'
@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils'
 
 import { useProjectRole } from '../../hooks/useProjectRole'
 import type { Project } from '../../interfaces/project.interface'
+import { formatShortDate } from '../../utils/format-short-date'
 import { CollaboratorAvatarGroup } from '../shared/CollaboratorAvatarGroup'
 
 interface ProjectHeaderProps {
@@ -32,6 +33,9 @@ export const ProjectHeader = ({
 }: ProjectHeaderProps) => {
     const { isManager } = useProjectRole(project)
     const collaboratorsCount = project.collaboratorIds.length
+    const formattedDeadline = project.deadline
+        ? formatShortDate(project.deadline, { includeYear: true })
+        : ''
 
     return (
         <section className="flex flex-col gap-4">
@@ -100,6 +104,20 @@ export const ProjectHeader = ({
                                 </strong>
                             </span>
                         </div>
+                        {formattedDeadline && (
+                            <>
+                                <span aria-hidden="true">•</span>
+                                <div className="flex items-center gap-1.5">
+                                    <CalendarCheck className="size-4.5" />
+                                    <span>
+                                        Entrega estimada:{' '}
+                                        <strong className="text-foreground font-semibold">
+                                            {formattedDeadline}
+                                        </strong>
+                                    </span>
+                                </div>
+                            </>
+                        )}
                         <span aria-hidden="true">•</span>
                         <div className="flex items-center gap-2">
                             <CollaboratorAvatarGroup
