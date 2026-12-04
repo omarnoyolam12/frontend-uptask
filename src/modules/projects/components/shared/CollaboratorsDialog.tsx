@@ -275,7 +275,8 @@ export const CollaboratorsDialog = ({
 
                 <div className="space-y-3">
                     <h3 className="text-[13px] font-semibold text-foreground">
-                        Colaboradores del proyecto ({projectCollaborators.length})
+                        Colaboradores del proyecto (
+                        {projectCollaborators.length})
                     </h3>
 
                     {isLoadingCollaborators && (
