@@ -63,10 +63,7 @@ export const TaskStatusDropdown = ({
                     <Loader2 className="size-3.5 animate-spin" />
                 ) : (
                     <span
-                        className={cn(
-                            'w-2 h-2 rounded-full',
-                            currentStyle.dot
-                        )}
+                        className={cn('w-2 h-2 rounded-full', currentStyle.dot)}
                     />
                 )}
                 <span>{TASK_STATUS_LABELS[status]}</span>
@@ -104,7 +101,9 @@ export const TaskStatusDropdown = ({
                                             itemStyle.dot
                                         )}
                                     />
-                                    <span>{TASK_STATUS_LABELS[itemStatus]}</span>
+                                    <span>
+                                        {TASK_STATUS_LABELS[itemStatus]}
+                                    </span>
                                 </span>
                                 {isSelected && <Check className="size-4" />}
                             </DropdownMenuItem>

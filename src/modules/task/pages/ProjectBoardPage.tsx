@@ -2,7 +2,10 @@ import { useMemo, useState } from 'react'
 import { useParams } from 'react-router'
 
 import { Skeleton } from '@/components/ui/skeleton'
-import { TASK_STATUSES, type TaskStatus } from '@/interfaces/task-status.interface'
+import {
+    TASK_STATUSES,
+    type TaskStatus,
+} from '@/interfaces/task-status.interface'
 import { ProjectHeader } from '@/modules/projects/components/project/ProjectHeader'
 import { CollaboratorsDialog } from '@/modules/projects/components/shared/CollaboratorsDialog'
 import { CreateProjectDialog } from '@/modules/projects/components/shared/CreateProjectDialog'
@@ -16,8 +19,10 @@ import {
     ProjectNotFound,
     TaskBoard,
     TaskBoardToolbar,
+    TaskList,
 } from '../components'
 import { useTasks } from '../hooks'
+import type { TaskViewMode } from '../interfaces/task-board.interface'
 import type { Task } from '../interfaces/task.interface'
 import { filterTasks } from '../utils'
 
@@ -50,6 +55,7 @@ export const ProjectBoardPage = () => {
     const [selectedStatus, setSelectedStatus] = useState<TaskStatus | 'all'>(
         'all'
     )
+    const [viewMode, setViewMode] = useState<TaskViewMode>('board')
 
     const filteredTasks = useMemo(
         () => filterTasks(tasks, { search, status: selectedStatus }),
@@ -98,25 +104,49 @@ export const ProjectBoardPage = () => {
                 onSearchChange={setSearch}
                 selectedStatus={selectedStatus}
                 onStatusChange={setSelectedStatus}
+                viewMode={viewMode}
+                onViewModeChange={setViewMode}
                 isManager={isManager}
                 onCreateTask={() => handleOpenCreateTask()}
             />
 
             {isTasksLoading ? (
-                <div className="overflow-x-auto pb-4">
-                    <div className="grid grid-cols-5 gap-5 min-w-340 items-start">
-                        {TASK_STATUSES.map((status) => (
+                viewMode === 'list' ? (
+                    <div className="flex flex-col gap-6">
+                        {TASK_STATUSES.slice(0, 3).map((status) => (
                             <Skeleton
                                 key={status}
-                                className="h-72 w-full rounded-[18px]"
+                                className="h-36 w-full rounded-2xl"
                             />
                         ))}
                     </div>
-                </div>
+                ) : (
+                    <div className="overflow-x-auto pb-4">
+                        <div className="grid grid-cols-5 gap-5 min-w-340 items-start">
+                            {TASK_STATUSES.map((status) => (
+                                <Skeleton
+                                    key={status}
+                                    className="h-72 w-full rounded-[18px]"
+                                />
+                            ))}
+                        </div>
+                    </div>
+                )
             ) : isTasksError ? (
                 <div className="rounded-2xl border border-destructive/30 bg-card p-6 text-center text-sm text-destructive">
                     Ocurrió un error al cargar las tareas del proyecto.
                 </div>
+            ) : viewMode === 'list' ? (
+                <TaskList
+                    tasks={filteredTasks}
+                    selectedStatus={selectedStatus}
+                    isManager={isManager}
+                    isFiltered={hasActiveFilters}
+                    onClearFilters={handleClearFilters}
+                    onCreateTask={handleOpenCreateTask}
+                    onEditTask={handleOpenEditTask}
+                    onDeleteTask={setDeletingTask}
+                />
             ) : (
                 <TaskBoard
                     projectId={project.id}

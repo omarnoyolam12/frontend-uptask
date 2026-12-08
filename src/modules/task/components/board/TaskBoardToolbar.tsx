@@ -1,13 +1,15 @@
-import { Plus, Search, X } from 'lucide-react'
+import { Kanban, List, Plus, Search, X } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import {
     TASK_STATUSES,
     TASK_STATUS_LABELS,
     type TaskStatus,
 } from '@/interfaces/task-status.interface'
 import { cn } from '@/lib/utils'
+import type { TaskViewMode } from '../../interfaces/task-board.interface'
 import type { Task } from '../../interfaces/task.interface'
 import { TaskProgress } from './TaskProgress'
 
@@ -17,6 +19,8 @@ interface TaskBoardToolbarProps {
     onSearchChange: (value: string) => void
     selectedStatus: TaskStatus | 'all'
     onStatusChange: (status: TaskStatus | 'all') => void
+    viewMode: TaskViewMode
+    onViewModeChange: (viewMode: TaskViewMode) => void
     isManager: boolean
     onCreateTask: () => void
 }
@@ -27,6 +31,8 @@ export const TaskBoardToolbar = ({
     onSearchChange,
     selectedStatus,
     onStatusChange,
+    viewMode,
+    onViewModeChange,
     isManager,
     onCreateTask,
 }: TaskBoardToolbarProps) => {
@@ -94,6 +100,36 @@ export const TaskBoardToolbar = ({
 
             <div className="flex items-center justify-between lg:justify-end gap-3 shrink-0">
                 <TaskProgress tasks={tasks} />
+
+                <Tabs
+                    value={viewMode}
+                    onValueChange={(value) =>
+                        onViewModeChange(value as TaskViewMode)
+                    }
+                >
+                    <TabsList
+                        aria-label="Cambiar vista de tareas"
+                        className="h-auto p-1 rounded-xl bg-surface-secondary border border-border/70"
+                    >
+                        <TabsTrigger
+                            value="board"
+                            aria-label="Vista Kanban"
+                            title="Vista Kanban"
+                            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground data-active:bg-card data-active:text-primary data-active:shadow-xs cursor-pointer"
+                        >
+                            <Kanban className="size-4.5" />
+                        </TabsTrigger>
+                        <TabsTrigger
+                            value="list"
+                            aria-label="Vista Lista"
+                            title="Vista Lista"
+                            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground data-active:bg-card data-active:text-primary data-active:shadow-xs cursor-pointer"
+                        >
+                            <List className="size-4.5" />
+                        </TabsTrigger>
+                    </TabsList>
+                </Tabs>
+
                 {isManager && (
                     <Button
                         type="button"

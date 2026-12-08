@@ -1,3 +1,5 @@
+export * from './TaskDetailCard'
+export * from './TaskDetailHeader'
 export * from './TaskDetailSkeleton'
 export * from './TaskNotFound'
 export * from './TaskStatusDropdown'

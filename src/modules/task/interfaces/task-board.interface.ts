@@ -6,6 +6,8 @@ export interface TaskProgressSummary {
     percentage: number
 }
 
+export type TaskViewMode = 'board' | 'list'
+
 export interface TaskFilters {
     search?: string
     status?: TaskStatus | 'all'
