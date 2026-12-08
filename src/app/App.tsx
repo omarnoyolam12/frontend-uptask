@@ -10,7 +10,7 @@ const App = () => {
     return (
         <QueryClientProvider client={queryClient}>
             <RouterProvider router={router} />
-            <Toaster />
+            <Toaster position="top-right" />
             <ReactQueryDevtools initialIsOpen={false} />
         </QueryClientProvider>
     )
