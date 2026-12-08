@@ -7,6 +7,7 @@ import {
 } from '@/interfaces/task-status.interface'
 import { cn } from '@/lib/utils'
 import type { Task } from '../../interfaces/task.interface'
+import { TASK_STATUS_STYLES } from '../../utils'
 import { TaskCard } from './TaskCard'
 
 interface TaskColumnProps {
@@ -16,29 +17,6 @@ interface TaskColumnProps {
     onCreateTask?: (status: TaskStatus) => void
     onEditTask?: (task: Task) => void
     onDeleteTask?: (task: Task) => void
-}
-
-const COLUMN_BADGE_STYLES: Record<TaskStatus, { pill: string; dot: string }> = {
-    pending: {
-        pill: 'bg-status-pending-bg text-status-pending-fg',
-        dot: 'bg-status-pending-fg',
-    },
-    on_hold: {
-        pill: 'bg-status-waiting-bg text-status-waiting-fg',
-        dot: 'bg-status-waiting-dot',
-    },
-    in_progress: {
-        pill: 'bg-status-progress-bg text-status-progress-fg',
-        dot: 'bg-status-progress-dot',
-    },
-    in_review: {
-        pill: 'bg-status-review-bg text-status-review-fg',
-        dot: 'bg-status-review-dot',
-    },
-    completed: {
-        pill: 'bg-status-completed-bg text-status-completed-fg',
-        dot: 'bg-status-completed-dot',
-    },
 }
 
 export const TaskColumn = ({
@@ -54,7 +32,7 @@ export const TaskColumn = ({
         data: { status },
     })
 
-    const styles = COLUMN_BADGE_STYLES[status]
+    const styles = TASK_STATUS_STYLES[status]
 
     return (
         <section

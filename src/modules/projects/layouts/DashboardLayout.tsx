@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Outlet } from 'react-router'
 
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
@@ -5,9 +6,17 @@ import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { AppSidebar } from '../components/layout/AppSidebar'
 import { TopBar } from '../components/layout/TopBar'
 
+const SIDEBAR_STYLE = {
+    '--sidebar-width': '15.5rem',
+    '--sidebar-width-icon': '4.5rem',
+} as CSSProperties
+
 export const DashboardLayout = () => {
     return (
-        <SidebarProvider className="h-screen overflow-hidden bg-background antialiased">
+        <SidebarProvider
+            style={SIDEBAR_STYLE}
+            className="h-screen overflow-hidden bg-background antialiased"
+        >
             <AppSidebar />
             <SidebarInset className="flex-1 flex flex-col min-w-0 bg-background">
                 <TopBar />

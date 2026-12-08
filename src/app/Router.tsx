@@ -9,7 +9,7 @@ import {
 } from '@/modules/auth/pages'
 import { DashboardLayout } from '@/modules/projects/layouts/DashboardLayout'
 import { DashboardPage } from '@/modules/projects/pages/DashboardPage'
-import { ProjectBoardPage } from '@/modules/task/pages'
+import { ProjectBoardPage, TaskDetailPage } from '@/modules/task/pages'
 
 export const router = createBrowserRouter([
     {
@@ -60,6 +60,10 @@ export const router = createBrowserRouter([
                     {
                         path: 'projects/:projectId',
                         element: <ProjectBoardPage />,
+                    },
+                    {
+                        path: 'projects/:projectId/tasks/:taskId',
+                        element: <TaskDetailPage />,
                     },
                 ],
             },

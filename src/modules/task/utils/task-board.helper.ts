@@ -8,6 +8,32 @@ import type {
     TaskProgressSummary,
 } from '../interfaces/task-board.interface'
 
+export const TASK_STATUS_STYLES: Record<
+    TaskStatus,
+    { pill: string; dot: string }
+> = {
+    pending: {
+        pill: 'bg-status-pending-bg text-status-pending-fg',
+        dot: 'bg-status-pending-fg',
+    },
+    on_hold: {
+        pill: 'bg-status-waiting-bg text-status-waiting-fg',
+        dot: 'bg-status-waiting-dot',
+    },
+    in_progress: {
+        pill: 'bg-status-progress-bg text-status-progress-fg',
+        dot: 'bg-status-progress-dot',
+    },
+    in_review: {
+        pill: 'bg-status-review-bg text-status-review-fg',
+        dot: 'bg-status-review-dot',
+    },
+    completed: {
+        pill: 'bg-status-completed-bg text-status-completed-fg',
+        dot: 'bg-status-completed-dot',
+    },
+}
+
 export const groupTasksByStatus = (
     tasks: Task[]
 ): Record<TaskStatus, Task[]> => {
