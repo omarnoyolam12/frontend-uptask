@@ -1,17 +1,9 @@
 import { Building2, CalendarCheck, Pencil, Trash2, Users } from 'lucide-react'
-import { Link } from 'react-router'
 
 import { Badge } from '@/components/ui/badge'
-import {
-    Breadcrumb,
-    BreadcrumbItem,
-    BreadcrumbLink,
-    BreadcrumbList,
-    BreadcrumbPage,
-    BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { AppBreadcrumb } from '@/shared/components/AppBreadcrumb'
 
 import { useProjectRole } from '../../hooks/useProjectRole'
 import type { Project } from '../../interfaces/project.interface'
@@ -39,33 +31,7 @@ export const ProjectHeader = ({
 
     return (
         <section className="flex flex-col gap-4">
-            <Breadcrumb>
-                <BreadcrumbList className="text-[13px] font-medium">
-                    <BreadcrumbItem>
-                        <BreadcrumbLink
-                            render={<Link to="/dashboard" />}
-                            className="text-muted-foreground hover:text-foreground"
-                        >
-                            Espacio de trabajo
-                        </BreadcrumbLink>
-                    </BreadcrumbItem>
-                    <BreadcrumbSeparator />
-                    <BreadcrumbItem>
-                        <BreadcrumbLink
-                            render={<Link to="/dashboard" />}
-                            className="text-muted-foreground hover:text-foreground"
-                        >
-                            Proyectos
-                        </BreadcrumbLink>
-                    </BreadcrumbItem>
-                    <BreadcrumbSeparator />
-                    <BreadcrumbItem>
-                        <BreadcrumbPage className="font-semibold text-foreground">
-                            {project.name}
-                        </BreadcrumbPage>
-                    </BreadcrumbItem>
-                </BreadcrumbList>
-            </Breadcrumb>
+            <AppBreadcrumb projectName={project.name} />
 
             <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5 pb-2">
                 <div className="flex flex-col gap-2.5 min-w-0">

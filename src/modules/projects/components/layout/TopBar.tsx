@@ -1,48 +1,20 @@
 import { Bell, Search } from 'lucide-react'
-import { Link, useLocation } from 'react-router'
 
-import {
-    Breadcrumb,
-    BreadcrumbItem,
-    BreadcrumbLink,
-    BreadcrumbList,
-    BreadcrumbPage,
-    BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
 import { SidebarTrigger } from '@/components/ui/sidebar'
 
-import { getSectionTitle } from '../../utils/navigation.config'
 import { UserMenu } from './UserMenu'
 
 export const TopBar = () => {
-    const { pathname } = useLocation()
-    const currentSection = getSectionTitle(pathname)
-
     return (
         <header className="h-20 px-6 lg:px-9 flex items-center justify-between border-b border-border/80 bg-card shrink-0">
             <div className="flex items-center gap-3">
-                <SidebarTrigger className="md:hidden" />
-                <Breadcrumb>
-                    <BreadcrumbList className="text-[14px]">
-                        <BreadcrumbItem>
-                            <BreadcrumbLink
-                                render={<Link to="/dashboard" />}
-                                className="text-muted-foreground font-medium hover:text-foreground"
-                            >
-                                Espacio de trabajo
-                            </BreadcrumbLink>
-                        </BreadcrumbItem>
-                        <BreadcrumbSeparator />
-                        <BreadcrumbItem>
-                            <BreadcrumbPage className="text-foreground font-semibold">
-                                {currentSection}
-                            </BreadcrumbPage>
-                        </BreadcrumbItem>
-                    </BreadcrumbList>
-                </Breadcrumb>
+                <SidebarTrigger
+                    aria-label="Alternar barra lateral"
+                    className="size-9 rounded-xl text-foreground/70 hover:text-foreground hover:bg-surface-secondary"
+                />
             </div>
 
             <div className="flex items-center gap-4 lg:gap-6">
