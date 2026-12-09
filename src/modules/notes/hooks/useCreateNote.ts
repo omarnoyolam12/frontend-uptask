@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 
-import { taskKeys } from '@/modules/task/query-keys/task.keys'
 import { getErrorMessage } from '@/shared/utils/get-error-message'
 import { createNoteAction } from '../actions/create-note.action'
+import { noteKeys } from '../query-keys/note.keys'
 import type { NoteFormData } from '../schemas/note.schema'
 
 export interface CreateNoteVariables {
@@ -20,7 +20,7 @@ export const useCreateNote = () => {
             createNoteAction(projectId, taskId, formData),
         onSuccess: (response, { projectId, taskId }) => {
             queryClient.invalidateQueries({
-                queryKey: taskKeys.notes(projectId, taskId),
+                queryKey: noteKeys.all(projectId, taskId),
                 exact: true,
             })
             toast.success(response.message)

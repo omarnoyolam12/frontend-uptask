@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { taskKeys } from '@/modules/task/query-keys/task.keys'
+import { noteKeys } from '../query-keys/note.keys'
 import { getNotesAction } from '../actions/get-notes.action'
 
 export const useNotes = (projectId?: string, taskId?: string) => {
     return useQuery({
-        queryKey: taskKeys.notes(projectId ?? '', taskId ?? ''),
+        queryKey: noteKeys.all(projectId ?? '', taskId ?? ''),
         queryFn: async () => {
             const { data } = await getNotesAction(projectId!, taskId!)
             return data

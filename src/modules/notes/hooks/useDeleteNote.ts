@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 
-import { taskKeys } from '@/modules/task/query-keys/task.keys'
 import { getErrorMessage } from '@/shared/utils/get-error-message'
 import { deleteNoteAction } from '../actions/delete-note.action'
+import { noteKeys } from '../query-keys/note.keys'
 
 export interface DeleteNoteVariables {
     projectId: string
@@ -19,7 +19,7 @@ export const useDeleteNote = () => {
             deleteNoteAction(projectId, taskId, noteId),
         onSuccess: (response, { projectId, taskId }) => {
             queryClient.invalidateQueries({
-                queryKey: taskKeys.notes(projectId, taskId),
+                queryKey: noteKeys.all(projectId, taskId),
                 exact: true,
             })
             toast.success(response.message)

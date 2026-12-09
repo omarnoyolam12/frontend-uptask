@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { ArrowLeft, StickyNote } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 
 import { ApiError } from '@/api/api-error'
 
+import { NotesPanel } from '@/modules/notes/components'
 import { useProject } from '@/modules/projects/hooks/useProject'
 import { useProjectRole } from '@/modules/projects/hooks/useProjectRole'
 import {
@@ -88,25 +89,9 @@ export const TaskDetailPage = () => {
                     />
                 </div>
 
-                {/* Right Column: NotesPanel integration slot */}
+                {/* Right Column: NotesPanel */}
                 <aside className="lg:col-span-5 flex flex-col gap-6">
-                    <section
-                        aria-label="Notas del equipo"
-                        className="bg-card rounded-2xl border border-border/80 shadow-card p-6 flex flex-col gap-4"
-                    >
-                        <div className="flex items-center gap-3 pb-4 border-b border-border/60">
-                            <div className="w-9 h-9 rounded-xl bg-tint-rose border border-primary/20 flex items-center justify-center text-primary shrink-0">
-                                <StickyNote className="size-4.5" />
-                            </div>
-                            <h2 className="text-[16px] font-bold text-foreground">
-                                Notas del equipo
-                            </h2>
-                        </div>
-                        <p className="text-[13px] text-muted-foreground">
-                            Espacio reservado para integrar el panel de notas
-                            (NotesPanel).
-                        </p>
-                    </section>
+                    <NotesPanel projectId={projectId} taskId={task.id} />
                 </aside>
             </div>
 
