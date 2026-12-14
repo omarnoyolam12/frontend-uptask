@@ -3,11 +3,7 @@ import { BadgeCheck } from 'lucide-react'
 import { useAuthStore } from '@/modules/auth/store/auth.store'
 import { AppBreadcrumb } from '@/shared/components/AppBreadcrumb'
 
-import {
-    AvatarUploader,
-    ChangePasswordForm,
-    ProfileForm,
-} from '../components'
+import { AvatarUploader, ChangePasswordForm, ProfileForm } from '../components'
 
 export const ProfilePage = () => {
     const user = useAuthStore((state) => state.user)
