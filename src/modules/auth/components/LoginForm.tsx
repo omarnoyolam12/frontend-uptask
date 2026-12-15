@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import {
@@ -72,12 +73,12 @@ export const LoginForm = () => {
                     >
                         Contraseña
                     </Label>
-                    <a
-                        href="#"
+                    <Link
+                        to="/auth/forgot-password"
                         className="text-[13px] font-medium text-primary transition-colors hover:text-primary-container hover:underline"
                     >
                         ¿Olvidaste tu contraseña?
-                    </a>
+                    </Link>
                 </div>
                 <div className="relative flex items-center">
                     <Lock className="pointer-events-none absolute left-3.5 size-5 text-muted-foreground" />

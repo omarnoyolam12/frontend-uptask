@@ -6,6 +6,8 @@ import {
     RegisterPage,
     ConfirmAccountPage,
     SuccessConfirmPage,
+    ForgotPasswordPage,
+    ResetPasswordPage,
 } from '@/modules/auth/pages'
 import { DashboardLayout } from '@/modules/projects/layouts/DashboardLayout'
 import { DashboardPage } from '@/modules/projects/pages/DashboardPage'
@@ -36,6 +38,14 @@ export const router = createBrowserRouter([
             {
                 path: 'success-confirm',
                 element: <SuccessConfirmPage />,
+            },
+            {
+                path: 'forgot-password',
+                element: <ForgotPasswordPage />,
+            },
+            {
+                path: 'reset-password',
+                element: <ResetPasswordPage />,
             },
             {
                 path: '*',

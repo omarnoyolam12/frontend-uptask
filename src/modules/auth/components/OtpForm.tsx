@@ -1,4 +1,4 @@
-import { useRef, type ClipboardEvent, type KeyboardEvent } from 'react'
+import { REGEXP_ONLY_DIGITS } from 'input-otp'
 import {
     AlertCircle,
     ArrowRight,
@@ -8,6 +8,11 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import {
+    InputOTP,
+    InputOTPGroup,
+    InputOTPSlot,
+} from '@/components/ui/input-otp'
 import { Label } from '@/components/ui/label'
 import { useConfirmAccount } from '../hooks/useConfirmAccount'
 
@@ -15,8 +20,6 @@ const OTP_LENGTH = 6
 const OTP_INDICES = Array.from({ length: OTP_LENGTH }, (_, i) => i)
 
 export const OtpForm = () => {
-    const inputRefs = useRef<Array<HTMLInputElement | null>>([])
-
     const {
         register,
         code,
@@ -29,90 +32,6 @@ export const OtpForm = () => {
         errorMessage,
         successMessage,
     } = useConfirmAccount()
-
-    const digits = OTP_INDICES.map((index) => code[index] ?? '')
-
-    const updateCode = (nextDigits: string[]) => {
-        const nextCode = nextDigits.join('')
-        setValue('code', nextCode, {
-            shouldDirty: true,
-            shouldValidate: Boolean(errors.code),
-        })
-    }
-
-    const focusInput = (index: number) => {
-        if (index >= 0 && index < OTP_LENGTH) {
-            inputRefs.current[index]?.focus()
-        }
-    }
-
-    const handleDigitChange = (index: number, value: string) => {
-        const cleaned = value.replace(/\D/g, '')
-        if (!cleaned) {
-            const nextDigits = [...digits]
-            nextDigits[index] = ''
-            updateCode(nextDigits)
-            return
-        }
-
-        // Handle multi-character input (e.g. mobile autofill)
-        if (cleaned.length > 1) {
-            const nextDigits = [...digits]
-            cleaned
-                .slice(0, OTP_LENGTH - index)
-                .split('')
-                .forEach((char, offset) => {
-                    nextDigits[index + offset] = char
-                })
-            updateCode(nextDigits)
-            focusInput(Math.min(index + cleaned.length, OTP_LENGTH - 1))
-            return
-        }
-
-        const nextDigits = [...digits]
-        nextDigits[index] = cleaned
-        updateCode(nextDigits)
-        focusInput(index + 1)
-    }
-
-    const handleKeyDown = (
-        index: number,
-        e: KeyboardEvent<HTMLInputElement>
-    ) => {
-        if (e.key === 'Backspace') {
-            if (digits[index]) {
-                const nextDigits = [...digits]
-                nextDigits[index] = ''
-                updateCode(nextDigits)
-            } else if (index > 0) {
-                const nextDigits = [...digits]
-                nextDigits[index - 1] = ''
-                updateCode(nextDigits)
-                focusInput(index - 1)
-            }
-            e.preventDefault()
-        } else if (e.key === 'ArrowLeft') {
-            e.preventDefault()
-            focusInput(index - 1)
-        } else if (e.key === 'ArrowRight') {
-            e.preventDefault()
-            focusInput(index + 1)
-        }
-    }
-
-    const handlePaste = (e: ClipboardEvent<HTMLInputElement>) => {
-        const pasted = e.clipboardData
-            .getData('text')
-            .replace(/\D/g, '')
-            .slice(0, OTP_LENGTH)
-
-        if (!pasted) return
-
-        e.preventDefault()
-        const nextDigits = OTP_INDICES.map((index) => pasted[index] ?? '')
-        updateCode(nextDigits)
-        focusInput(Math.min(pasted.length, OTP_LENGTH - 1))
-    }
 
     return (
         <form
@@ -169,30 +88,32 @@ export const OtpForm = () => {
             )}
 
             <div className="mb-6 flex w-full flex-col items-center gap-2">
-                <div className="flex w-full items-center justify-center gap-2 sm:gap-2.5">
-                    {OTP_INDICES.map((index) => (
-                        <Input
-                            key={index}
-                            ref={(el) => {
-                                inputRefs.current[index] = el
-                            }}
-                            type="text"
-                            inputMode="numeric"
-                            autoComplete={index === 0 ? 'one-time-code' : 'off'}
-                            maxLength={OTP_LENGTH}
-                            value={digits[index]}
-                            onChange={(e) =>
-                                handleDigitChange(index, e.target.value)
-                            }
-                            onKeyDown={(e) => handleKeyDown(index, e)}
-                            onPaste={handlePaste}
-                            aria-label={`Dígito ${index + 1}`}
-                            aria-invalid={!!errors.code}
-                            disabled={isPending || isSuccess}
-                            className="h-13 w-11 rounded-xl border-transparent bg-surface-low p-0 text-center text-xl font-bold text-foreground shadow-sm transition-all focus-visible:border-transparent focus-visible:bg-card focus-visible:ring-2 focus-visible:ring-primary/40 sm:h-14 sm:w-12 dark:bg-surface-low dark:focus-visible:bg-card"
-                        />
-                    ))}
-                </div>
+                <InputOTP
+                    maxLength={OTP_LENGTH}
+                    pattern={REGEXP_ONLY_DIGITS}
+                    value={code}
+                    onChange={(nextCode) =>
+                        setValue('code', nextCode, {
+                            shouldDirty: true,
+                            shouldValidate: Boolean(errors.code),
+                        })
+                    }
+                    disabled={isPending || isSuccess}
+                    aria-label="Código de verificación"
+                    aria-invalid={!!errors.code}
+                    containerClassName="justify-center"
+                >
+                    <InputOTPGroup className="gap-2 sm:gap-2.5">
+                        {OTP_INDICES.map((index) => (
+                            <InputOTPSlot
+                                key={index}
+                                index={index}
+                                aria-invalid={!!errors.code}
+                                className="h-13 w-11 rounded-xl border-transparent bg-surface-low text-xl font-bold text-foreground shadow-sm first:rounded-l-xl first:border-l-0 last:rounded-r-xl data-[active=true]:border-transparent data-[active=true]:bg-card data-[active=true]:ring-2 data-[active=true]:ring-primary/40 sm:h-14 sm:w-12 dark:bg-surface-low dark:data-[active=true]:bg-card"
+                            />
+                        ))}
+                    </InputOTPGroup>
+                </InputOTP>
                 {errors.code && (
                     <p className="text-xs font-medium text-destructive">
                         {errors.code.message}

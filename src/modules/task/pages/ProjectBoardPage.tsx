@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useStoredViewMode } from '@/hooks/useStoredViewMode'
 import { useParams } from 'react-router'
 
 import { Skeleton } from '@/components/ui/skeleton'
@@ -55,7 +56,11 @@ export const ProjectBoardPage = () => {
     const [selectedStatus, setSelectedStatus] = useState<TaskStatus | 'all'>(
         'all'
     )
-    const [viewMode, setViewMode] = useState<TaskViewMode>('board')
+    const [viewMode, setViewMode] = useStoredViewMode<TaskViewMode>(
+        'uptask:tasks-view-mode',
+        ['board', 'list'],
+        'board'
+    )
 
     const filteredTasks = useMemo(
         () => filterTasks(tasks, { search, status: selectedStatus }),

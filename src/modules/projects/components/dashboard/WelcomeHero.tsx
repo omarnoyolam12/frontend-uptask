@@ -1,4 +1,4 @@
-import { Plus, SlidersHorizontal } from 'lucide-react'
+import { Plus } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { useAuthStore } from '@/modules/auth/store/auth.store'
@@ -8,10 +8,7 @@ interface WelcomeHeroProps {
     onToggleFilters?: () => void
 }
 
-export const WelcomeHero = ({
-    onCreateProject,
-    onToggleFilters,
-}: WelcomeHeroProps) => {
+export const WelcomeHero = ({ onCreateProject }: WelcomeHeroProps) => {
     const user = useAuthStore((state) => state.user)
     const firstName = user?.name?.trim().split(/\s+/)[0] || 'Usuario'
 
@@ -28,16 +25,6 @@ export const WelcomeHero = ({
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
-                <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Filtros rápidos"
-                    onClick={onToggleFilters}
-                    className="w-11 h-11 rounded-full bg-surface-secondary text-foreground/70 hover:text-foreground hover:bg-accent"
-                >
-                    <SlidersHorizontal className="size-5" />
-                </Button>
                 <Button
                     type="button"
                     onClick={onCreateProject}

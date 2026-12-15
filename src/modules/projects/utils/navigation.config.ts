@@ -1,8 +1,18 @@
 import { FolderOpen, User as UserIcon } from 'lucide-react'
 
 export const NAV_ITEMS = [
-    { label: 'Mis proyectos', to: '/dashboard', icon: FolderOpen },
-    { label: 'Perfil', to: '/profile', icon: UserIcon },
+    {
+        label: 'Mis proyectos',
+        to: '/dashboard',
+        icon: FolderOpen,
+        matchPrefixes: ['/dashboard', '/projects'],
+    },
+    {
+        label: 'Perfil',
+        to: '/profile',
+        icon: UserIcon,
+        matchPrefixes: ['/profile'],
+    },
 ] as const
 
 export const ROUTE_TITLES: Record<string, string> = {

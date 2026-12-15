@@ -1,13 +1,6 @@
 import { useMemo, useState } from 'react'
-import {
-    ArrowRight,
-    ChevronDown,
-    FolderOpen,
-    LayoutGrid,
-    List,
-    Plus,
-} from 'lucide-react'
-import { Link } from 'react-router'
+import { useStoredViewMode } from '@/hooks/useStoredViewMode'
+import { ChevronDown, FolderOpen, LayoutGrid, List, Plus } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -34,7 +27,8 @@ import { CreateProjectDialog } from '../shared/CreateProjectDialog'
 import { DeleteProjectDialog } from '../shared/DeleteProjectDialog'
 import { ProjectCard } from '../shared/ProjectCard'
 
-type ViewMode = 'grid' | 'list'
+const PROJECT_VIEW_MODES = ['grid', 'list'] as const
+type ViewMode = (typeof PROJECT_VIEW_MODES)[number]
 type SortOption = 'date' | 'name'
 
 interface ActiveProjectsSectionProps {
@@ -45,7 +39,11 @@ export const ActiveProjectsSection = ({
     onCreateProject,
 }: ActiveProjectsSectionProps) => {
     const { data: projects = [], isLoading, isError } = useProjects()
-    const [viewMode, setViewMode] = useState<ViewMode>('grid')
+    const [viewMode, setViewMode] = useStoredViewMode<ViewMode>(
+        'uptask:projects-view-mode',
+        PROJECT_VIEW_MODES,
+        'grid'
+    )
     const [sortBy, setSortBy] = useState<SortOption>('date')
     const [editingProject, setEditingProject] = useState<Project | null>(null)
     const [deletingProject, setDeletingProject] = useState<Project | null>(null)
@@ -133,48 +131,53 @@ export const ActiveProjectsSection = ({
                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
-
-                    <Link
-                        to="/projects"
-                        className="group inline-flex items-center gap-1 text-[14px] font-semibold text-primary hover:text-primary-container transition-colors"
-                    >
-                        <span>Ver todos</span>
-                        <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                    </Link>
                 </div>
             </div>
 
-            {isLoading && (
-                <div
-                    className={cn(
-                        viewMode === 'grid'
-                            ? 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6'
-                            : 'flex flex-col gap-4'
-                    )}
-                >
-                    {Array.from({ length: 3 }).map((_, index) => (
-                        <div
-                            key={index}
-                            className="rounded-card border border-border bg-card p-6 flex flex-col justify-between gap-5 shadow-card"
-                        >
-                            <div>
-                                <div className="flex items-center justify-between mb-3">
-                                    <Skeleton className="h-6 w-24 rounded-full" />
-                                    <Skeleton className="size-6 rounded-full" />
+            {isLoading &&
+                (viewMode === 'grid' ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                        {Array.from({ length: 3 }).map((_, index) => (
+                            <div
+                                key={index}
+                                className="rounded-card border border-border bg-card p-6 flex flex-col justify-between gap-5 shadow-card"
+                            >
+                                <div>
+                                    <div className="flex items-center justify-between mb-3">
+                                        <Skeleton className="h-6 w-24 rounded-full" />
+                                        <Skeleton className="size-6 rounded-full" />
+                                    </div>
+                                    <Skeleton className="h-3.5 w-28 mb-2" />
+                                    <Skeleton className="h-5 w-3/4 mb-3" />
+                                    <Skeleton className="h-4 w-full mb-1.5" />
+                                    <Skeleton className="h-4 w-2/3" />
                                 </div>
-                                <Skeleton className="h-3.5 w-28 mb-2" />
-                                <Skeleton className="h-5 w-3/4 mb-3" />
-                                <Skeleton className="h-4 w-full mb-1.5" />
-                                <Skeleton className="h-4 w-2/3" />
+                                <div className="pt-5 border-t border-border/80 flex items-center justify-between">
+                                    <Skeleton className="h-4 w-28" />
+                                    <Skeleton className="h-5 w-16 rounded-full" />
+                                </div>
                             </div>
-                            <div className="pt-5 border-t border-border/80 flex items-center justify-between">
-                                <Skeleton className="h-4 w-28" />
-                                <Skeleton className="h-5 w-16 rounded-full" />
+                        ))}
+                    </div>
+                ) : (
+                    <div className="rounded-card border border-border bg-card shadow-card overflow-hidden divide-y divide-border/80">
+                        {Array.from({ length: 4 }).map((_, index) => (
+                            <div
+                                key={index}
+                                className="grid grid-cols-1 gap-3 px-5 py-4 md:grid-cols-[minmax(0,2fr)_130px_170px_130px_40px] md:items-center md:gap-4"
+                            >
+                                <div className="space-y-1.5">
+                                    <Skeleton className="h-3 w-20" />
+                                    <Skeleton className="h-4 w-48" />
+                                </div>
+                                <Skeleton className="hidden h-6 w-20 rounded-full md:block" />
+                                <Skeleton className="h-6 w-24 rounded-full" />
+                                <Skeleton className="h-5 w-20 rounded-full" />
+                                <Skeleton className="hidden size-6 rounded-full justify-self-end md:block" />
                             </div>
-                        </div>
-                    ))}
-                </div>
-            )}
+                        ))}
+                    </div>
+                ))}
 
             {isError && (
                 <div className="rounded-card border border-destructive/20 bg-card p-6 text-center text-sm text-destructive">
@@ -208,24 +211,43 @@ export const ActiveProjectsSection = ({
                 </Empty>
             )}
 
-            {!isLoading && !isError && sortedProjects.length > 0 && (
-                <div
-                    className={cn(
-                        viewMode === 'grid'
-                            ? 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6'
-                            : 'flex flex-col gap-4'
-                    )}
-                >
-                    {sortedProjects.map((project) => (
-                        <ProjectCard
-                            key={project.id}
-                            project={project}
-                            onEdit={setEditingProject}
-                            onDelete={setDeletingProject}
-                        />
-                    ))}
-                </div>
-            )}
+            {!isLoading &&
+                !isError &&
+                sortedProjects.length > 0 &&
+                (viewMode === 'grid' ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                        {sortedProjects.map((project) => (
+                            <ProjectCard
+                                key={project.id}
+                                project={project}
+                                viewMode="grid"
+                                onEdit={setEditingProject}
+                                onDelete={setDeletingProject}
+                            />
+                        ))}
+                    </div>
+                ) : (
+                    <div className="rounded-card border border-border bg-card shadow-card overflow-hidden">
+                        <div className="hidden md:grid md:grid-cols-[minmax(0,2fr)_130px_170px_130px_40px] items-center gap-4 px-5 py-3 bg-surface-secondary/60 border-b border-border/80 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                            <span>Proyecto</span>
+                            <span>Rol</span>
+                            <span>Equipo</span>
+                            <span>Entrega</span>
+                            <span className="sr-only">Acciones</span>
+                        </div>
+                        <div className="divide-y divide-border/80">
+                            {sortedProjects.map((project) => (
+                                <ProjectCard
+                                    key={project.id}
+                                    project={project}
+                                    viewMode="list"
+                                    onEdit={setEditingProject}
+                                    onDelete={setDeletingProject}
+                                />
+                            ))}
+                        </div>
+                    </div>
+                ))}
 
             <CreateProjectDialog
                 open={Boolean(editingProject)}
