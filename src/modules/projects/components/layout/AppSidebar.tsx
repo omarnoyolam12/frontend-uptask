@@ -40,9 +40,11 @@ export const AppSidebar = () => {
                 <SidebarMenu className="gap-1.5 group-data-[collapsible=icon]:items-center">
                     {NAV_ITEMS.map((item) => {
                         const Icon = item.icon
-                        const isActive =
-                            pathname === item.to ||
-                            pathname.startsWith(`${item.to}/`)
+                        const isActive = item.matchPrefixes.some(
+                            (prefix) =>
+                                pathname === prefix ||
+                                pathname.startsWith(`${prefix}/`)
+                        )
 
                         return (
                             <SidebarMenuItem key={item.to}>
