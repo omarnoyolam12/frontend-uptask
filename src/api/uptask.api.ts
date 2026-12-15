@@ -8,24 +8,33 @@ export const apiUpTask = axios.create({
     withCredentials: true,
 })
 
+const EXCLUDED_AUTH_ROUTES = [
+    '/auth/login',
+    '/auth/refresh',
+    '/auth/forgot-password',
+    '/auth/reset-password',
+]
+
+const isExcludedAuthRoute = (url?: string) =>
+    EXCLUDED_AUTH_ROUTES.some((route) => url?.startsWith(route))
+
 // 1. Request: adjunta el access token desde memoria
 apiUpTask.interceptors.request.use((config) => {
     const token = useAuthStore.getState().accessToken
-    if (token) config.headers.Authorization = `Bearer ${token}`
+    if (token && !isExcludedAuthRoute(config.url)) {
+        config.headers.Authorization = `Bearer ${token}`
+    }
     return config
 })
 
 // 2. Response: renueva ante 401 y normaliza los errores
 type RetryConfig = InternalAxiosRequestConfig & { _retry?: boolean }
-const EXCLUDED_AUTH_ROUTES = ['/auth/login', '/auth/refresh']
 
 apiUpTask.interceptors.response.use(
     (response) => response,
     async (error: AxiosError<{ error: string }>) => {
         const original = error.config as RetryConfig | undefined
-        const isExcluded = EXCLUDED_AUTH_ROUTES.some((route) =>
-            original?.url?.startsWith(route)
-        )
+        const isExcluded = isExcludedAuthRoute(original?.url)
 
         if (
             error.response?.status === 401 &&
@@ -39,7 +48,7 @@ apiUpTask.interceptors.response.use(
                 original.headers.Authorization = `Bearer ${token}`
                 return apiUpTask(original)
             } catch {
-                useAuthStore.getState().logout() // limpia store + queryClient.clear() + redirige
+                useAuthStore.getState().logout()
             }
         }
 
