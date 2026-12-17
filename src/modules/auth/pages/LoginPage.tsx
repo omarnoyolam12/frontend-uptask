@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { ShieldCheck } from 'lucide-react'
 
 import { Card, CardContent } from '@/components/ui/card'
-import { Logo, LoginForm, Footer } from '../components'
+import { Logo, LoginForm, Footer, DemoCredentials } from '../components'
 
 export const LoginPage = () => {
     return (
@@ -58,6 +58,9 @@ export const LoginPage = () => {
                     </div>
                 </CardContent>
             </Card>
+
+            {/* Demo Credentials */}
+            <DemoCredentials />
 
             {/* Footer */}
             <Footer />
