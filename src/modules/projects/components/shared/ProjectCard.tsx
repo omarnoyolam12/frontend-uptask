@@ -38,7 +38,9 @@ export const ProjectCard = ({
     onDelete,
 }: ProjectCardProps) => {
     const { isManager } = useProjectRole(project)
-    const formattedDate = formatShortDate(project.deadline)
+    const formattedDate = project.deadline
+        ? formatShortDate(project.deadline)
+        : ''
     const collaboratorsCount = project.collaboratorIds.length
 
     const roleBadge = (
