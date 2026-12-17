@@ -1,3 +1,4 @@
+export * from './DemoCredentials'
 export * from './Footer'
 export * from './ForgotPasswordForm'
 export * from './LoginForm'
