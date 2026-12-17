@@ -21,4 +21,7 @@ export default defineConfig({
         globals: true,
         setupFiles: './src/test/setup.ts',
     },
+    preview: {
+        allowedHosts: ['frontend-uptask-staging.up.railway.app'],
+    },
 })
