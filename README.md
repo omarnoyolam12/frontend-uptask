@@ -1,6 +1,6 @@
 # UpTask — Frontend
 
-Aplicación web de **UpTask**, un administrador de proyectos colaborativo construido con React y TypeScript. Consume la [API REST de UpTask](../backend) y ofrece una interfaz moderna y minimalista con tableros de tareas arrastrables.
+Aplicación web de **UpTask**, un administrador de proyectos colaborativo construido con React y TypeScript. Consume la [API REST de UpTask](https://github.com/omarnoyolam12/backend-uptask) y ofrece una interfaz moderna y minimalista con tableros de tareas arrastrables.
 
 ## Vista general
 
