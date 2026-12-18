@@ -15,14 +15,14 @@ export const DashboardLayout = () => {
     return (
         <SidebarProvider
             style={SIDEBAR_STYLE}
-            className="h-screen overflow-hidden bg-background antialiased"
+            className="h-svh min-h-0 overflow-hidden bg-background antialiased"
         >
             <AppSidebar />
-            <SidebarInset className="flex-1 flex flex-col min-w-0 bg-background">
+            <SidebarInset className="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden bg-background">
                 <TopBar />
-                <main className="flex-1 overflow-y-auto px-6 lg:px-9 py-7">
+                <div className="flex-1 min-h-0 overflow-y-auto px-6 lg:px-9 py-7">
                     <Outlet />
-                </main>
+                </div>
             </SidebarInset>
         </SidebarProvider>
     )
