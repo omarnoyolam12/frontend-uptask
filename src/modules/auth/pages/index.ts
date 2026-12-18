@@ -1,0 +1,7 @@
+export * from './ConfirmAccountPage'
+export * from './ForgotPasswordPage'
+export * from './LoginPage'
+export * from './OtherPage'
+export * from './RegisterPage'
+export * from './ResetPasswordPage'
+export * from './SuccessConfirmPage'
